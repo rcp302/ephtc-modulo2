@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPHTC · Módulo 2 · Evaluación XABCDE · RCP302</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:      #C0392B; --red-mid: #E74C3C; --red-lt: #FDF0EF;
+  --amber:    #D35400; --amber-lt: #FEF5EC;
+  --green:    #1A6B3A; --green-lt: #EBF7EF;
+  --blue:     #1A3A5C; --blue-mid: #2471A3; --blue-lt: #EBF4FB;
+  --teal:     #0E6655; --teal-lt: #E8F8F5;
+  --purple:   #6C3483; --purple-lt: #F5EEF8;
+  --dark:     #111820; --mid:  #2C3E50;
+  --gray1:    #F4F6F8; --gray2: #E0E5EA; --gray3: #8899A6;
+  --white:    #FFFFFF;
+  --fh: 'Bebas Neue', sans-serif;
+  --fb: 'DM Sans', sans-serif;
+  --fm: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--fb); background: #EAECF0; color: var(--dark); }
+
+/* HERO */
+.hero { background: var(--dark); padding: 3rem 2rem 2.5rem; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-55deg, transparent 0, transparent 18px, rgba(192,57,43,.06) 18px, rgba(192,57,43,.06) 19px); }
+.hero::after { content: 'XABCDE'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-family: var(--fh); font-size: 10rem; line-height: 1; color: rgba(255,255,255,.03); pointer-events: none; user-select: none; }
+.hero-inner { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; }
+.hero-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: var(--white); font-family: var(--fm); font-size: 11px; letter-spacing: .08em; padding: 5px 14px; border-radius: 3px; }
+.hero-company { font-family: var(--fm); font-size: 11px; color: var(--gray3); letter-spacing: .06em; padding: 5px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 3px; }
+.hero h1 { font-family: var(--fh); font-size: clamp(2.4rem,5.5vw,4.4rem); line-height: .95; color: var(--white); letter-spacing: .02em; margin-bottom: .5rem; }
+.hero h1 em { color: var(--red-mid); font-style: normal; }
+.hero-sub { font-size: .93rem; color: var(--gray3); max-width: 520px; line-height: 1.65; margin-bottom: 1.8rem; }
+.hero-meta { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.hm { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--gray3); font-family: var(--fm); }
+.hm strong { color: var(--white); }
+
+/* NAV */
+.nav-wrap { background: var(--white); border-bottom: 1px solid var(--gray2); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.nav { max-width: 880px; margin: 0 auto; display: flex; gap: 2px; overflow-x: auto; padding: .5rem 1rem; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nb { flex-shrink: 0; padding: 7px 16px; border-radius: 20px; border: none; background: none; font-family: var(--fb); font-size: 12.5px; font-weight: 500; color: var(--gray3); cursor: pointer; transition: all .2s; white-space: nowrap; }
+.nb:hover { background: var(--gray1); color: var(--dark); }
+.nb.active { background: var(--red); color: var(--white); }
+
+/* MAIN */
+.main { max-width: 880px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.section { display: none; }
+.section.active { display: block; animation: fadeUp .3s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* TYPE */
+.sec-tag { display: inline-block; font-family: var(--fm); font-size: 10px; letter-spacing: .08em; padding: 3px 10px; border-radius: 3px; background: var(--dark); color: var(--white); margin-bottom: 1rem; }
+.block-title { display: flex; align-items: center; gap: 14px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--gray2); }
+.block-num { font-family: var(--fh); font-size: 3.2rem; line-height: 1; color: var(--gray2); }
+.block-title-text h2 { font-family: var(--fh); font-size: 2rem; letter-spacing: .03em; color: var(--dark); line-height: 1; }
+.block-title-text p { font-size: 13px; color: var(--gray3); margin-top: 3px; }
+.lead { font-size: 14.5px; line-height: 1.75; color: var(--mid); border-left: 3px solid var(--red); padding-left: 1rem; margin-bottom: 1.8rem; }
+.body-text { font-size: 13.5px; line-height: 1.75; color: var(--mid); margin-bottom: 1.1rem; }
+.sub-head { font-family: var(--fh); font-size: 1.25rem; letter-spacing: .04em; color: var(--dark); margin: 1.6rem 0 .8rem; display: flex; align-items: center; gap: 10px; }
+.sub-head::after { content: ''; flex: 1; height: 1px; background: var(--gray2); }
+
+/* XABCDE STEP CARDS */
+.step-card {
+  border-radius: 12px; border: 1px solid var(--gray2);
+  overflow: hidden; margin-bottom: 14px;
+  background: var(--white); transition: box-shadow .2s;
+}
+.step-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+.step-head {
+  display: flex; align-items: center; gap: 14px;
+  padding: 1rem 1.2rem; cursor: pointer; user-select: none;
+}
+.step-head:hover { opacity: .92; }
+.step-letter {
+  font-family: var(--fh); font-size: 2.8rem; line-height: 1;
+  width: 54px; text-align: center; flex-shrink: 0;
+}
+.step-info { flex: 1; }
+.step-info h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 2px; }
+.step-info p { font-size: 12.5px; color: var(--gray3); line-height: 1.45; }
+.step-arrow { font-size: 12px; color: var(--gray3); transition: transform .25s; flex-shrink: 0; }
+.step-card.open .step-arrow { transform: rotate(180deg); }
+.step-body { display: none; padding: 0 1.2rem 1.2rem; border-top: 1px solid var(--gray2); }
+.step-body.show { display: block; animation: fadeUp .25s ease both; }
+
+/* Color themes per step */
+.step-x .step-head { background: #FDF0EF; } .step-x .step-letter { color: var(--red); }
+.step-a .step-head { background: #FEF5EC; } .step-a .step-letter { color: var(--amber); }
+.step-b .step-head { background: #EBF4FB; } .step-b .step-letter { color: var(--blue-mid); }
+.step-c .step-head { background: #FDF0EF; } .step-c .step-letter { color: var(--red-mid); }
+.step-d .step-head { background: #EBF7EF; } .step-d .step-letter { color: var(--green); }
+.step-e .step-head { background: #F5EEF8; } .step-e .step-letter { color: var(--purple); }
+
+/* ALERTS */
+.alert { border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1.2rem; font-size: 13.5px; line-height: 1.6; border-left: 4px solid; }
+.a-red  { background: var(--red-lt);    border-color: var(--red);      color: #7B241C; }
+.a-amb  { background: var(--amber-lt);  border-color: var(--amber);    color: #784212; }
+.a-grn  { background: var(--green-lt);  border-color: var(--green);    color: #145A32; }
+.a-blu  { background: var(--blue-lt);   border-color: var(--blue-mid); color: #1A5276; }
+.a-pur  { background: var(--purple-lt); border-color: var(--purple);   color: #4A235A; }
+
+/* KP list */
+.kp { list-style: none; margin-bottom: 1.4rem; }
+.kp li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--gray2); font-size: 13.5px; line-height: 1.55; color: var(--mid); }
+.kp li:last-child { border-bottom: none; }
+.kp-dot { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; margin-top: 1px; color: var(--white); }
+
+/* CARDS */
+.cards { display: grid; gap: 12px; margin-bottom: 1.4rem; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3,1fr); }
+@media(max-width:580px){ .c2,.c3 { grid-template-columns: 1fr; } }
+.card { background: var(--white); border-radius: 10px; border: 1px solid var(--gray2); padding: 1.1rem 1.2rem; transition: box-shadow .2s, transform .2s; }
+.card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.07); transform: translateY(-2px); }
+.card-icon { font-size: 1.4rem; margin-bottom: .5rem; }
+.card h3 { font-size: 13.5px; font-weight: 600; margin-bottom: .35rem; }
+.card p { font-size: 12.5px; line-height: 1.55; color: var(--gray3); }
+.card.ar { border-top: 3px solid var(--red); }
+.card.aa { border-top: 3px solid var(--amber); }
+.card.ag { border-top: 3px solid var(--green); }
+.card.ab { border-top: 3px solid var(--blue-mid); }
+.card.ap { border-top: 3px solid var(--purple); }
+.card.at { border-top: 3px solid var(--teal); }
+
+/* TABLE */
+.tbl { width: 100%; border-collapse: collapse; margin-bottom: 1.4rem; font-size: 13px; }
+.tbl thead th { background: var(--dark); color: var(--white); padding: 8px 12px; text-align: left; font-weight: 600; font-size: 12px; }
+.tbl tbody tr:nth-child(even) { background: var(--gray1); }
+.tbl tbody td { padding: 8px 12px; border-bottom: 1px solid var(--gray2); line-height: 1.5; }
+.tbl tbody tr:last-child td { border-bottom: none; }
+.tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 3px; font-weight: 600; font-family: var(--fm); }
+.t-red { background: var(--red-lt); color: var(--red); }
+.t-grn { background: var(--green-lt); color: var(--green); }
+.t-amb { background: var(--amber-lt); color: var(--amber); }
+
+/* QUIZ */
+.quiz-card { background: var(--white); border: 1px solid var(--gray2); border-radius: 10px; padding: 1.3rem; margin-bottom: 10px; }
+.quiz-q { font-size: 14px; font-weight: 600; margin-bottom: 1rem; }
+.quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+.quiz-opt { padding: 9px 14px; border-radius: 6px; border: 1.5px solid var(--gray2); background: var(--gray1); cursor: pointer; font-size: 13px; transition: all .15s; text-align: left; }
+.quiz-opt:hover:not(.disabled) { border-color: var(--blue-mid); background: var(--blue-lt); }
+.quiz-opt.correct { border-color: var(--green); background: var(--green-lt); color: var(--green); font-weight: 500; }
+.quiz-opt.wrong   { border-color: var(--red);   background: var(--red-lt);   color: var(--red); }
+.quiz-opt.disabled { cursor: default; }
+.quiz-fb { margin-top: .8rem; padding: .7rem 1rem; border-radius: 6px; font-size: 13px; line-height: 1.55; display: none; }
+.quiz-fb.show { display: block; }
+.quiz-score { background: var(--dark); color: var(--white); border-radius: 10px; padding: 1.2rem 1.5rem; text-align: center; display: none; margin-top: 1rem; }
+.quiz-score .sv { font-family: var(--fh); font-size: 3rem; color: var(--red-mid); }
+.btn-quiz { margin-top: 1rem; padding: 9px 20px; border-radius: 6px; border: none; background: var(--red); color: var(--white); font-family: var(--fb); font-size: 13px; font-weight: 500; cursor: pointer; }
+.btn-quiz.sec { background: var(--gray1); color: var(--dark); border: 1px solid var(--gray2); }
+
+/* FOOTER */
+.doc-footer { max-width: 880px; margin: 0 auto; padding: .8rem 1.5rem 2rem; font-size: 11px; color: var(--gray3); border-top: 1px solid var(--gray2); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-brand">
+      <div class="hero-tag">EPHTC · MÓDULO 2</div>
+      <div class="hero-company">RCP302 FORMACIÓN EN EMERGENCIAS</div>
+      <div class="hero-company" style="border-color:rgba(231,76,60,.4);color:#E88080;">IPMI OFFICIAL COURSE</div>
+    </div>
+    <h1>Evaluación Primaria<br><em>XABCDE</em><br>en Trauma</h1>
+    <p class="hero-sub">Secuencia de valoración sistemática del paciente politraumatizado grave en el entorno prehospitalario. Evaluación secundaria y poblaciones especiales.</p>
+    <div class="hero-meta">
+      <div class="hm">📋 <strong>8 apartados</strong></div>
+      <div class="hm">⏱ <strong>Lectura: ~30 min</strong></div>
+      <div class="hm">✅ <strong>Autoevaluación incluida</strong></div>
+      <div class="hm">📅 <strong>Fase online · mayo 2026</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav" role="tablist">
+    <button class="nb active" onclick="show(0)">🔑 Introducción</button>
+    <button class="nb" onclick="show(1)">🩸 X — Hemorragia</button>
+    <button class="nb" onclick="show(2)">💨 A — Vía aérea</button>
+    <button class="nb" onclick="show(3)">🫁 B — Ventilación</button>
+    <button class="nb" onclick="show(4)">❤️ C — Circulación</button>
+    <button class="nb" onclick="show(5)">🧠 D — Neurológico</button>
+    <button class="nb" onclick="show(6)">👁 E — Exposición</button>
+    <button class="nb" onclick="show(7)">🔍 Eval. secundaria</button>
+    <button class="nb" onclick="show(8)">👥 Poblaciones</button>
+    <button class="nb" onclick="show(9)">✅ Autoevaluación</button>
+  </nav>
+</div>
+
+<main class="main">
+
+<!-- ══════════════════════════════════ -->
+<!-- 0 · INTRODUCCIÓN -->
+<!-- ══════════════════════════════════ -->
+<div class="section active" id="sec-0">
+  <span class="sec-tag">MÓDULO 2 · INTRODUCCIÓN</span>
+  <div class="block-title">
+    <div class="block-num">02</div>
+    <div class="block-title-text">
+      <h2>Evaluación Primaria XABCDE</h2>
+      <p>La secuencia que salva vidas en los primeros minutos del trauma</p>
+    </div>
+  </div>
+
+  <p class="lead">La evaluación primaria XABCDE es la herramienta más importante del profesional prehospitalario ante un paciente traumatizado. Su objetivo es identificar y tratar de forma inmediata todas las lesiones que amenazan la vida, en el orden exacto en que deben ser abordadas. No es una lista de verificación — es una secuencia de decisiones clínicas activas.</p>
+
+  <div class="alert a-red">
+    <strong>⚠ Principio fundamental:</strong> en el XABCDE, cada paso incluye tanto la <em>identificación</em> de la lesión como su <em>tratamiento inmediato</em>. No se pasa al siguiente paso hasta haber tratado el problema encontrado en el actual. El orden no es opcional.
+  </div>
+
+  <div class="sub-head">La secuencia XABCDE de un vistazo</div>
+  <div style="display:flex;gap:6px;margin-bottom:1.6rem;flex-wrap:wrap">
+    <div style="flex:1;min-width:80px;background:var(--red-lt);border:2px solid var(--red);border-radius:10px;padding:.9rem;text-align:center">
+      <div style="font-family:var(--fh);font-size:2.4rem;color:var(--red);line-height:1">X</div>
+      <div style="font-size:11px;font-weight:600;margin-top:4px;color:var(--red)">HEMORRAGIA</div>
+      <div style="font-size:11px;color:var(--gray3);margin-top:2px">Exsanguinante</div>
+    </div>
+    <div style="flex:1;min-width:80px;background:var(--amber-lt);border:2px solid var(--amber);border-radius:10px;padding:.9rem;text-align:center">
+      <div style="font-family:var(--fh);font-size:2.4rem;color:var(--amber);line-height:1">A</div>
+      <div style="font-size:11px;font-weight:600;margin-top:4px;color:var(--amber)">VÍA AÉREA</div>
+      <div style="font-size:11px;color:var(--gray3);margin-top:2px">+ Control C-spine</div>
+    </div>
+    <div style="flex:1;min-width:80px;background:var(--blue-lt);border:2px solid var(--blue-mid);border-radius:10px;padding:.9rem;text-align:center">
+      <div style="font-family:var(--fh);font-size:2.4rem;color:var(--blue-mid);line-height:1">B</div>
+      <div style="font-size:11px;font-weight:600;margin-top:4px;color:var(--blue-mid)">VENTILACIÓN</div>
+      <div style="font-size:11px;color:var(--gray3);margin-top:2px">Respiración</div>
+    </div>
+    <div style="flex:1;min-width:80px;background:var(--red-lt);border:2px solid var(--red-mid);border-radius:10px;padding:.9rem;text-align:center">
+      <div style="font-family:var(--fh);font-size:2.4rem;color:var(--red-mid);line-height:1">C</div>
+      <div style="font-size:11px;font-weight:600;margin-top:4px;color:var(--red-mid)">CIRCULACIÓN</div>
+      <div style="font-size:11px;color:var(--gray3);margin-top:2px">Shock</div>
+    </div>
+    <div style="flex:1;min-width:80px;background:var(--green-lt);border:2px solid var(--green);border-radius:10px;padding:.9rem;text-align:center">
+      <div style="font-family:var(--fh);font-size:2.4rem;color:var(--green);line-height:1">D</div>
+      <div style="font-size:11px;font-weight:600;margin-top:4px;color:var(--green)">NEUROLÓGICO</div>
+      <div style="font-size:11px;color:var(--gray3);margin-top:2px">Disability</div>
+    </div>
+    <div style="flex:1;min-width:80px;background:var(--purple-lt);border:2px solid var(--purple);border-radius:10px;padding:.9rem;text-align:center">
+      <div style="font-family:var(--fh);font-size:2.4rem;color:var(--purple);line-height:1">E</div>
+      <div style="font-size:11px;font-weight:600;margin-top:4px;color:var(--purple)">EXPOSICIÓN</div>
+      <div style="font-size:11px;color:var(--gray3);margin-top:2px">+ Temperatura</div>
+    </div>
+  </div>
+
+  <div class="sub-head">¿Por qué este orden?</div>
+  <ul class="kp">
+    <li><div class="kp-dot" style="background:var(--red)">X</div><div><strong>X antes que A:</strong> una hemorragia arterial masiva en extremidad mata en 3 minutos. Es la única causa de muerte en trauma que puede controlarse antes de manejar la vía aérea. Sin torniquete no hay tiempo para nada más.</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">A</div><div><strong>A antes que B:</strong> sin vía aérea permeable no hay ventilación posible. La obstrucción de vía aérea mata en 4-5 minutos. Se gestiona siempre con control cervical manual hasta descartar lesión.</div></li>
+    <li><div class="kp-dot" style="background:var(--blue-mid)">B</div><div><strong>B antes que C:</strong> un neumotórax a tensión es un problema ventilatorio que causa shock obstructivo (C). Si no se detecta en B, el shock de C nunca se resolverá por más fluidos que se administren.</div></li>
+    <li><div class="kp-dot" style="background:var(--red-mid)">C</div><div><strong>C antes que D:</strong> la hipotensión causa confusión y agitación. Un GCS de 11 en un politraumatizado puede ser consecuencia del shock, no de un TCE. Tratar C primero puede mejorar D sin intervención neurológica adicional.</div></li>
+    <li><div class="kp-dot" style="background:var(--green)">D</div><div><strong>D antes que E:</strong> el nivel de conciencia y la respuesta pupilar determinan la urgencia del traslado. Un deterioro neurológico descubierto en D puede cambiar el destino hospitalario antes de completar E.</div></li>
+    <li><div class="kp-dot" style="background:var(--purple)">E</div><div><strong>E — siempre con control de temperatura:</strong> la exposición es imprescindible para detectar lesiones ocultas, pero cada minuto descubierto empeora la hipotermia. Exponer, evaluar y cubrir.</div></li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 1 · X -->
+<!-- ══════════════════════════════════ -->
+<div class="section" id="sec-1">
+  <span class="sec-tag">MÓDULO 2 · PASO X</span>
+  <div class="block-title">
+    <div class="block-num" style="color:var(--red)">X</div>
+    <div class="block-title-text">
+      <h2>Control de Hemorragia Exsanguinante</h2>
+      <p>La X que precede al ABC — prioridad absoluta antes de todo</p>
+    </div>
+  </div>
+
+  <p class="lead">La X representa el control de la hemorragia externa masiva que puede causar la muerte antes de que sea posible manejar la vía aérea. Es el único paso del XABCDE que modifica el orden clásico del ABC y se antepone a todo lo demás.</p>
+
+  <div class="alert a-red">
+    <strong>🩸 Regla de los 3 minutos:</strong> una hemorragia arterial de una arteria femoral o poplítea puede exsanguinar a un adulto en 3-5 minutos. Ninguna otra intervención es posible si el paciente muere desangrado antes de que se complete la evaluación.
+  </div>
+
+  <div class="sub-head">¿Qué busca el paso X?</div>
+  <div class="cards c2">
+    <div class="card ar"><div class="card-icon">🩸</div><h3>Hemorragia arterial en extremidades</h3><p>Sangrado pulsátil o en sábana en muslo, pierna, brazo. Primera indicación de torniquete de combate. Localización: 5-8 cm proximal a la herida.</p></div>
+    <div class="card ar"><div class="card-icon">🔴</div><h3>Hemorragia en uniones (junctional)</h3><p>Axila, ingle, cuello, glúteo. No puede controlarse con torniquete convencional. Indicación de empaquetamiento con hemostático + compresión manual.</p></div>
+    <div class="card ar"><div class="card-icon">💉</div><h3>Heridas penetrantes de tronco</h3><p>No controlables externamente. Se documenta y se prioriza el traslado urgente. El control definitivo es quirúrgico.</p></div>
+    <div class="card ar"><div class="card-icon">📋</div><h3>Documentación obligatoria</h3><p>Hora de aplicación del torniquete en el propio dispositivo y en el registro prehospitalario. Crítico para el equipo receptor.</p></div>
+  </div>
+
+  <div class="sub-head">Dispositivos de control de hemorragia</div>
+  <table class="tbl">
+    <thead><tr><th>Dispositivo</th><th>Indicación</th><th>Técnica clave</th><th>Tiempo máx.</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Torniquete CAT / SOFT-T Wide</strong></td><td>Hemorragia arterial en extremidades</td><td>5-8 cm proximal, apretar hasta cese del sangrado, documentar hora</td><td><span class="tag t-amb">≤ 2 horas</span></td></tr>
+      <tr><td><strong>Compresión directa</strong></td><td>Hemorragia venosa / moderada</td><td>Presión continua ≥ 10 min, no retirar apósito</td><td><span class="tag t-grn">Sin límite</span></td></tr>
+      <tr><td><strong>Empaquetamiento + hemostático</strong></td><td>Heridas profundas / junctional</td><td>Introducir gasa hemostática en espiral hasta el fondo, compresión manual 3 min</td><td><span class="tag t-amb">Según sangrado</span></td></tr>
+      <tr><td><strong>Torniquete de unión (JETT / SAM-JT)</strong></td><td>Hemorragia inguinal / axilar</td><td>Colocación específica según localización anatómica</td><td><span class="tag t-amb">≤ 2 horas</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="alert a-amb">
+    <strong>💡 Punto de no retorno:</strong> un torniquete correctamente aplicado que se afloja antes de tiempo puede ser peor que no haberlo puesto. Una vez aplicado, solo lo retira el equipo receptor en un entorno controlado con acceso quirúrgico disponible.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 2 · A -->
+<!-- ══════════════════════════════════ -->
+<div class="section" id="sec-2">
+  <span class="sec-tag">MÓDULO 2 · PASO A</span>
+  <div class="block-title">
+    <div class="block-num" style="color:var(--amber)">A</div>
+    <div class="block-title-text">
+      <h2>Vía Aérea</h2>
+      <p>Airway con control de columna cervical</p>
+    </div>
+  </div>
+
+  <p class="lead">El paso A evalúa la permeabilidad de la vía aérea y aplica las medidas necesarias para mantenerla o restaurarla, siempre con control manual de la columna cervical hasta que se haya descartado lesión medular.</p>
+
+  <div class="sub-head">Evaluación de la vía aérea</div>
+  <ul class="kp">
+    <li><div class="kp-dot" style="background:var(--amber)">1</div><div><strong>¿Habla?</strong> — Si el paciente habla con frases coherentes, la vía aérea está permeable en ese momento. Pero puede comprometerse en segundos.</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">2</div><div><strong>¿Hay ruidos?</strong> — Estridor (obstrucción parcial supraglótica), ronquido (lengua caída), gorgoteo (secreciones/sangre). Cada ruido indica un problema concreto.</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">3</div><div><strong>¿Hay cuerpos extraños?</strong> — Sangre, vómito, dientes, objetos. Aspiración directa si es accesible. Nunca exploración a ciegas.</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">4</div><div><strong>¿Hay traumatismo facial/cervical?</strong> — Fracturas mandibulares, edema, hematoma cervical expansivo. Anticipan una vía aérea difícil.</div></li>
+  </ul>
+
+  <div class="sub-head">Escala de dificultad de vía aérea — Algoritmo de decisión</div>
+  <div class="cards c3">
+    <div class="card aa">
+      <div class="card-icon">✋</div>
+      <h3>Básico — Maniobras manuales</h3>
+      <p>Tracción mandibular (trauma), elevación del mentón (sin trauma). Apertura manual en todo paciente inconsciente.</p>
+    </div>
+    <div class="card aa">
+      <div class="card-icon">🔵</div>
+      <h3>Intermedio — Dispositivos simples</h3>
+      <p>Cánula orofaríngea (OPA/Guedel) en inconsciente sin reflejo nauseoso. Cánula nasofaríngea (NPA) si hay reflejo o trauma facial.</p>
+    </div>
+    <div class="card aa">
+      <div class="card-icon">🔴</div>
+      <h3>Avanzado — Dispositivos definitivos</h3>
+      <p>Supraglótico (iGel, LMA) o intubación orotraqueal con secuencia rápida (ISR). Cricotirotomía si "no puedo intubar, no puedo oxigenar".</p>
+    </div>
+  </div>
+
+  <div class="alert a-amb">
+    <strong>🦴 Control cervical:</strong> en todo mecanismo de trauma de alta energía, la columna cervical se protege con control manual neutro hasta la inmovilización definitiva. El collarín cervical no inmoviliza la columna — reduce el rango de movimiento pero no lo elimina. El control manual por un segundo operador es imprescindible durante cualquier maniobra de vía aérea.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 3 · B -->
+<!-- ══════════════════════════════════ -->
+<div class="section" id="sec-3">
+  <span class="sec-tag">MÓDULO 2 · PASO B</span>
+  <div class="block-title">
+    <div class="block-num" style="color:var(--blue-mid)">B</div>
+    <div class="block-title-text">
+      <h2>Ventilación y Respiración</h2>
+      <p>Breathing — detectar las lesiones torácicas que matan</p>
+    </div>
+  </div>
+
+  <p class="lead">El paso B evalúa la ventilación y detecta las lesiones torácicas que amenazan la vida de forma inmediata. Son seis lesiones conocidas como los "6 asesinos inmediatos del tórax" — todas deben identificarse y tratarse en este paso.</p>
+
+  <div class="sub-head">Los 6 asesinos inmediatos del tórax</div>
+  <table class="tbl">
+    <thead><tr><th>Lesión</th><th>Signos clave</th><th>Tratamiento prehospitalario</th><th>Urgencia</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Neumotórax a tensión</strong></td><td>MV abolido, hipertimpanismo, desviación traqueal, shock</td><td>Toracostomía con aguja (NT) o abierta (OT)</td><td><span class="tag t-red">INMEDIATA</span></td></tr>
+      <tr><td><strong>Neumotórax abierto</strong></td><td>Herida torácica aspirante, "efecto ventosa"</td><td>Sello torácico de tres vías o apósito oclusivo</td><td><span class="tag t-red">INMEDIATA</span></td></tr>
+      <tr><td><strong>Hemotórax masivo</strong></td><td>MV abolido, matidez, hipotensión, shock hipovolémico</td><td>Tubo torácico + reposición volémica controlada</td><td><span class="tag t-red">URGENTE</span></td></tr>
+      <tr><td><strong>Tórax inestable</strong></td><td>Movimiento paradójico del segmento costal, dolor, hipoxia</td><td>Analgesia, O2, ventilación asistida si necesario</td><td><span class="tag t-amb">URGENTE</span></td></tr>
+      <tr><td><strong>Taponamiento cardíaco</strong></td><td>Triada de Beck: hipotensión + ingurgitación yugular + tonos apagados</td><td>Traslado urgente. Pericardiocentesis si PCR</td><td><span class="tag t-red">INMEDIATA</span></td></tr>
+      <tr><td><strong>Obstrucción de vía aérea</strong></td><td>Ver paso A</td><td>Ver paso A</td><td><span class="tag t-red">INMEDIATA</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="sub-head">Exploración sistemática en B</div>
+  <div class="cards c2">
+    <div class="card ab"><div class="card-icon">👁</div><h3>Inspección</h3><p>Frecuencia respiratoria (normal: 12-20), simetría del tórax, movimiento paradójico, heridas, ingurgitación yugular, posición traqueal.</p></div>
+    <div class="card ab"><div class="card-icon">👋</div><h3>Palpación</h3><p>Crepitación costal, enfisema subcutáneo (crujido "papel de burbuja"), dolor localizado, inestabilidad del volet costal.</p></div>
+    <div class="card ab"><div class="card-icon">🔊</div><h3>Percusión</h3><p>Hipertimpanismo (aire = neumotórax). Matidez (sangre = hemotórax). Comparar ambos hemitórax.</p></div>
+    <div class="card ab"><div class="card-icon">🩺</div><h3>Auscultación</h3><p>Murmullo vesicular: simétrico, abolido o disminuido. Auscultación en axila media (más fiable que en bases en campo). SpO2 continua.</p></div>
+  </div>
+
+  <div class="alert a-blu">
+    <strong>📡 SpO2 en trauma:</strong> objetivo ≥ 94% en trauma general. En TCE grave ≥ 95% (la hipoxia agrava el daño cerebral secundario). En intoxicación por CO o shock hemorrágico severo, la SpO2 puede ser falsamente normal — interpretar siempre en contexto clínico.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 4 · C -->
+<!-- ══════════════════════════════════ -->
+<div class="section" id="sec-4">
+  <span class="sec-tag">MÓDULO 2 · PASO C</span>
+  <div class="block-title">
+    <div class="block-num" style="color:var(--red-mid)">C</div>
+    <div class="block-title-text">
+      <h2>Circulación y Shock</h2>
+      <p>Circulation — identificar el shock y actuar antes de que sea irreversible</p>
+    </div>
+  </div>
+
+  <p class="lead">El paso C evalúa el estado circulatorio del paciente, identifica el tipo y grado de shock, controla las hemorragias internas no tratadas en X y establece las medidas de resucitación prehospitalaria adecuadas.</p>
+
+  <div class="sub-head">Clasificación del shock hemorrágico</div>
+  <table class="tbl">
+    <thead><tr><th>Clase</th><th>Pérdida</th><th>FC</th><th>TAS</th><th>Estado</th><th>Actuación</th></tr></thead>
+    <tbody>
+      <tr><td><strong>I</strong></td><td>&lt; 15% (≈750 ml)</td><td>&lt; 100</td><td>Normal</td><td>Ansioso leve</td><td><span class="tag t-grn">Observar</span></td></tr>
+      <tr><td><strong>II</strong></td><td>15-30% (750-1500 ml)</td><td>100-120</td><td>Normal-baja</td><td>Ansioso, taquipnea</td><td><span class="tag t-amb">Control hemorragia + acceso IV</span></td></tr>
+      <tr><td><strong>III</strong></td><td>30-40% (1500-2000 ml)</td><td>120-140</td><td>&lt; 90 mmHg</td><td>Confuso, piel fría</td><td><span class="tag t-red">Resucitación activa + traslado urgente</span></td></tr>
+      <tr><td><strong>IV</strong></td><td>&gt; 40% (&gt; 2000 ml)</td><td>&gt; 140 o bradicardia</td><td>&lt; 70 mmHg</td><td>Inconsciente, agonal</td><td><span class="tag t-red">PCR inminente — cirugía urgente</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="sub-head">Resucitación hipotensiva — "Permissive hypotension"</div>
+  <div class="cards c3">
+    <div class="card ar"><div class="card-icon">📊</div><h3>Objetivo TAS en trauma</h3><p>TAS objetivo 80-90 mmHg en trauma sin TCE. Evitar la "dilución de coágulos" con fluidoterapia agresiva.</p></div>
+    <div class="card ar"><div class="card-icon">🧠</div><h3>Excepción: TCE</h3><p>Si hay TCE asociado, TAS objetivo ≥ 90 mmHg para mantener la presión de perfusión cerebral. La hipotensión agrava el daño neurológico.</p></div>
+    <div class="card ar"><div class="card-icon">💧</div><h3>Fluidos prehospitalarios</h3><p>Bolos de 250 ml de cristaloide (SSF 0,9% o Ringer lactato), reevaluando tras cada bolo. Nunca fluidoterapia masiva en campo.</p></div>
+  </div>
+
+  <div class="sub-head">Signos de circulación — Exploración en C</div>
+  <ul class="kp">
+    <li><div class="kp-dot" style="background:var(--red-mid)">1</div><div><strong>Pulso radial:</strong> presente = TAS ≥ 80 mmHg aproximadamente. Ausente con pulso carotídeo presente = TAS entre 60-80 mmHg. Ausente en ambos = situación crítica.</div></li>
+    <li><div class="kp-dot" style="background:var(--red-mid)">2</div><div><strong>Relleno capilar:</strong> normal &lt; 2 segundos. &gt; 2 segundos indica vasoconstricción periférica por shock. Falso negativo en hipotermia y frío ambiental.</div></li>
+    <li><div class="kp-dot" style="background:var(--red-mid)">3</div><div><strong>Piel:</strong> pálida, fría y sudorosa = activación simpática por shock. Cianosis = hipoxia. Livideces = PCR. Piel caliente y roja en shock distributivo (séptico, neurogénico).</div></li>
+    <li><div class="kp-dot" style="background:var(--red-mid)">4</div><div><strong>Hemorragias internas:</strong> tórax (hemotórax masivo), abdomen (lesión hepática/esplénica), pelvis (fractura pélvica inestable), fémur (500-1000 ml por fractura). Cada cavidad puede esconder la causa del shock.</div></li>
+  </ul>
+
+  <div class="alert a-red">
+    <strong>🚨 Triada letal del trauma:</strong> hipotermia + acidosis + coagulopatía. Se potencian mutuamente. El objetivo prehospitalario es prevenir su aparición: controlar la hemorragia, cubrir al paciente y trasladar con urgencia al centro con capacidad quirúrgica.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 5 · D -->
+<!-- ══════════════════════════════════ -->
+<div class="section" id="sec-5">
+  <span class="sec-tag">MÓDULO 2 · PASO D</span>
+  <div class="block-title">
+    <div class="block-num" style="color:var(--green)">D</div>
+    <div class="block-title-text">
+      <h2>Estado Neurológico</h2>
+      <p>Disability — nivel de conciencia, pupilas y déficit motor</p>
+    </div>
+  </div>
+
+  <p class="lead">El paso D realiza una evaluación neurológica rápida que permite detectar deterioro del nivel de conciencia, signos de hipertensión intracraneal y déficits focales que condicionan la decisión de traslado urgente a un centro con neurocirugía.</p>
+
+  <div class="sub-head">Escala de Coma de Glasgow (GCS)</div>
+  <table class="tbl">
+    <thead><tr><th>Componente</th><th>Respuesta</th><th>Puntuación</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="4"><strong>Ocular (O)</strong></td><td>Espontánea</td><td>4</td></tr>
+      <tr><td>A la voz</td><td>3</td></tr>
+      <tr><td>Al dolor</td><td>2</td></tr>
+      <tr><td>Ninguna</td><td>1</td></tr>
+      <tr><td rowspan="5"><strong>Verbal (V)</strong></td><td>Orientado</td><td>5</td></tr>
+      <tr><td>Confuso</td><td>4</td></tr>
+      <tr><td>Palabras inapropiadas</td><td>3</td></tr>
+      <tr><td>Sonidos incomprensibles</td><td>2</td></tr>
+      <tr><td>Ninguna</td><td>1</td></tr>
+      <tr><td rowspan="6"><strong>Motora (M)</strong></td><td>Obedece órdenes</td><td>6</td></tr>
+      <tr><td>Localiza el dolor</td><td>5</td></tr>
+      <tr><td>Retira al dolor</td><td>4</td></tr>
+      <tr><td>Flexión patológica (decorticación)</td><td>3</td></tr>
+      <tr><td>Extensión patológica (descerebración)</td><td>2</td></tr>
+      <tr><td>Ninguna</td><td>1</td></tr>
+    </tbody>
+  </table>
+
+  <div class="alert a-grn">
+    <strong>📊 Interpretación rápida:</strong> GCS 15 = normal · GCS 13-14 = TCE leve · GCS 9-12 = TCE moderado · GCS ≤ 8 = TCE grave (regla nemotécnica: "8 = intuba"). Todo GCS ≤ 8 es indicación de manejo avanzado de vía aérea.
+  </div>
+
+  <div class="sub-head">Evaluación pupilar y déficit motor</div>
+  <div class="cards c2">
+    <div class="card ag"><div class="card-icon">👁</div><h3>Pupilas</h3><p>Isocóricas normorreactivas = normal. Midriasis unilateral arreactiva = herniación uncal ipsilateral (emergencia neuroquirúrgica). Miosis bilateral = opiáceos o lesión pontina. Arreactivas bilaterales = pronóstico grave.</p></div>
+    <div class="card ag"><div class="card-icon">🦾</div><h3>Déficit motor focal</h3><p>Asimetría en la respuesta motora al dolor orienta a lesión intracraneal hemisférica contralateral. Documentar si existe paresia, plejia o postura patológica.</p></div>
+    <div class="card ag"><div class="card-icon">📈</div><h3>Signos de HTIC</h3><p>Triada de Cushing: hipertensión + bradicardia + irregularidad respiratoria. Signo tardío y grave de herniación inminente. Traslado inmediato.</p></div>
+    <div class="card ag"><div class="card-icon">🩺</div><h3>AVPU — alternativa rápida</h3><p>A (Alert) · V (Voice) · P (Pain) · U (Unresponsive). Útil para evaluaciones seriadas rápidas durante el traslado. P equivale aproximadamente a GCS ≈ 8.</p></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 6 · E -->
+<!-- ══════════════════════════════════ -->
+<div class="section" id="sec-6">
+  <span class="sec-tag">MÓDULO 2 · PASO E</span>
+  <div class="block-title">
+    <div class="block-num" style="color:var(--purple)">E</div>
+    <div class="block-title-text">
+      <h2>Exposición y Control de Temperatura</h2>
+      <p>Exposure — desvestir para no perder lesiones, abrigar para no perder al paciente</p>
+    </div>
+  </div>
+
+  <p class="lead">El paso E consiste en la exposición completa del paciente para identificar todas las lesiones, seguida del control inmediato de la temperatura para prevenir la hipotermia, primer vértice de la triada letal del trauma.</p>
+
+  <div class="sub-head">Exposición sistemática</div>
+  <ul class="kp">
+    <li><div class="kp-dot" style="background:var(--purple)">1</div><div><strong>Retirar toda la ropa:</strong> tijeras de trauma. Documentar cada lesión encontrada. Especial atención a la espalda y glúteos (requiere volteo en bloque con control cervical).</div></li>
+    <li><div class="kp-dot" style="background:var(--purple)">2</div><div><strong>Exploración de espalda:</strong> el volteo en bloque a 90° permite visualizar la columna, glúteos y cara posterior de extremidades. Mínimo tres personas para realizarlo con seguridad.</div></li>
+    <li><div class="kp-dot" style="background:var(--purple)">3</div><div><strong>Signos cutáneos a no perder:</strong> equimosis en flancos (retroperitoneo), equimosis en escroto/periné (fractura pélvica), signo del cinturón (lesión visceral), signo del volante (traumatismo esternal).</div></li>
+    <li><div class="kp-dot" style="background:var(--purple)">4</div><div><strong>Temperatura:</strong> medir en cuanto sea posible. &lt; 36°C = hipotermia leve. &lt; 32°C = hipotermia moderada-grave con riesgo de fibrilación ventricular.</div></li>
+  </ul>
+
+  <div class="sub-head">Control de temperatura — Prioridad prehospitalaria</div>
+  <div class="cards c3">
+    <div class="card ap"><div class="card-icon">🌡️</div><h3>Cubrir inmediatamente</h3><p>Manta de supervivencia (isotérmica) o manta de lana tras la exposición. Cada grado de temperatura perdido empeora la coagulopatía.</p></div>
+    <div class="card ap"><div class="card-icon">💧</div><h3>Fluidos templados</h3><p>Siempre que sea posible, calentar los fluidos intravenosos antes de administrarlos. Los cristaloides fríos aceleran la hipotermia.</p></div>
+    <div class="card ap"><div class="card-icon">🚑</div><h3>Tiempo de exposición mínimo</h3><p>Exponer, evaluar y cubrir. El tiempo de exposición en el campo debe ser el mínimo imprescindible para no perder lesiones.</p></div>
+  </div>
+
+  <div class="alert a-pur">
+    <strong>🌡️ Regla de oro:</strong> "ningún paciente de trauma está muerto hasta que está caliente y muerto." La hipotermia severa puede provocar una fibrilación ventricular refractaria que se resuelve tras el recalentamiento. No suspender la RCP en un paciente hipotérmico hasta normalizar la temperatura.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 7 · EVALUACIÓN SECUNDARIA -->
+<!-- ══════════════════════════════════ -->
+<div class="section" id="sec-7">
+  <span class="sec-tag">MÓDULO 2 · EVALUACIÓN SECUNDARIA</span>
+  <div class="block-title">
+    <div class="block-num">2B</div>
+    <div class="block-title-text">
+      <h2>Evaluación Secundaria</h2>
+      <p>Exploración de cabeza a pies — solo cuando el paciente está estable</p>
+    </div>
+  </div>
+
+  <p class="lead">La evaluación secundaria es una exploración sistemática completa de cabeza a pies que se realiza <strong>únicamente cuando la evaluación primaria está completada y las lesiones amenazantes tratadas</strong>. En el entorno prehospitalario, en muchos casos no se completa en escena — se inicia durante el traslado.</p>
+
+  <div class="alert a-amb">
+    <strong>⚠ Prioridad siempre:</strong> si durante la evaluación secundaria el paciente se deteriora, se abandona y se vuelve al XABCDE. La evaluación secundaria nunca retrasa el traslado en un paciente inestable.
+  </div>
+
+  <div class="sub-head">Exploración de cabeza a pies — SAMPLE + signos vitales</div>
+  <div class="cards c2">
+    <div class="card aa"><div class="card-icon">🦷</div><h3>Cabeza y cara</h3><p>Laceraciones del cuero cabelludo (pueden sangrar masivamente). Fracturas faciales. Otorragia o licuorrea. Hematoma periorbitario bilateral (fractura base de cráneo).</p></div>
+    <div class="card aa"><div class="card-icon">🦴</div><h3>Cuello</h3><p>Hematoma cervical expansivo (compresión de vía aérea). Enfisema subcutáneo cervical (lesión traqueal o esofágica). Ingurgitación yugular. Desviación traqueal.</p></div>
+    <div class="card aa"><div class="card-icon">🫁</div><h3>Tórax</h3><p>Completar la exploración iniciada en B. Crepitación costal, enfisema subcutáneo, heridas penetrantes. Auscultación cardiaca.</p></div>
+    <div class="card aa"><div class="card-icon">🫃</div><h3>Abdomen</h3><p>Distensión, rigidez, defensa muscular. Peritonismo = lesión visceral. Equimosis en flancos = hemoperitoneo retroperitoneal. Palpación suave en cuatro cuadrantes.</p></div>
+    <div class="card aa"><div class="card-icon">🦴</div><h3>Pelvis</h3><p>Compresión lateral y anteroposterior. Inestabilidad = fractura pélvica. Solo comprimir UNA VEZ — la compresión repetida desplaza coágulos. Aplicar faja pélvica si inestable.</p></div>
+    <div class="card aa"><div class="card-icon">🦵</div><h3>Extremidades</h3><p>Deformidad, acortamiento, crepitación. Pulsos distales. Sensibilidad y motilidad. Fracturas abiertas. Síndrome compartimental (tensión, dolor desproporcionado).</p></div>
+  </div>
+
+  <div class="sub-head">SAMPLE — Historia clínica en emergencias</div>
+  <ul class="kp">
+    <li><div class="kp-dot" style="background:var(--amber)">S</div><div><strong>Signs and Symptoms</strong> — Síntomas referidos por el paciente: dolor, dificultad respiratoria, parestesias.</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">A</div><div><strong>Allergies</strong> — Alergias medicamentosas conocidas. Crítico antes de administrar fármacos.</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">M</div><div><strong>Medications</strong> — Medicación habitual. Anticoagulantes (riesgo de hemorragia), betabloqueantes (enmascaran taquicardia del shock).</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">P</div><div><strong>Past medical history</strong> — Antecedentes relevantes: cardiopatía, hepatopatía, diabetes, embarazo.</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">L</div><div><strong>Last meal</strong> — Última ingesta. Relevante para el riesgo de aspiración en la intubación.</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">E</div><div><strong>Events</strong> — Eventos previos al trauma: síncope, dolor precordial, convulsión (¿trauma accidental o consecuencia de otro evento?).</div></li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 8 · POBLACIONES ESPECIALES -->
+<!-- ══════════════════════════════════ -->
+<div class="section" id="sec-8">
+  <span class="sec-tag">MÓDULO 2 · POBLACIONES ESPECIALES</span>
+  <div class="block-title">
+    <div class="block-num">2C</div>
+    <div class="block-title-text">
+      <h2>Poblaciones Especiales</h2>
+      <p>Embarazada, paciente anciano y trauma pediátrico</p>
+    </div>
+  </div>
+
+  <p class="lead">El XABCDE se aplica en todos los pacientes, pero ciertas poblaciones presentan particularidades fisiológicas y anatómicas que modifican la interpretación de los hallazgos y las decisiones clínicas. Conocerlas evita errores frecuentes y fatales.</p>
+
+  <div class="sub-head">Trauma en la embarazada</div>
+  <div class="cards c2">
+    <div class="card ar"><div class="card-icon">🤰</div><h3>Cambios fisiológicos relevantes</h3><p>Volumen plasmático aumentado 40-50% → la embarazada puede perder 1500 ml antes de mostrar signos de shock. El feto se deteriora antes que la madre. FC basal más elevada (90-100 lpm es normal).</p></div>
+    <div class="card ar"><div class="card-icon">↩️</div><h3>Desplazamiento uterino lateral</h3><p>A partir de las 20 semanas, el útero comprime la vena cava inferior en decúbito supino → hipotensión supina. Desplazar el útero manualmente a la izquierda o inclinar la camilla 15-30° hacia la izquierda.</p></div>
+    <div class="card ar"><div class="card-icon">🩺</div><h3>Evaluación fetal</h3><p>Frecuencia cardiaca fetal normal: 120-160 lpm. Bradicardia fetal = sufrimiento. La ecografía FAST detecta líquido libre y actividad cardiaca fetal.</p></div>
+    <div class="card ar"><div class="card-icon">🏥</div><h3>Traslado</h3><p>Siempre a centro con obstetricia y cirugía disponibles. La cesárea de emergencia puede ser necesaria en PCR materna para salvar al feto.</p></div>
+  </div>
+
+  <div class="sub-head">Trauma en el paciente anciano</div>
+  <div class="alert a-amb">
+    <strong>⚠ El anciano engaña:</strong> la reserva fisiológica reducida hace que un mecanismo lesional de baja energía cause lesiones graves. Una caída desde la propia altura en un anciano anticoagulado puede ser letal.
+  </div>
+  <div class="cards c3">
+    <div class="card aa"><div class="card-icon">💊</div><h3>Medicación de riesgo</h3><p>Anticoagulantes (ACO, NACO): hemorragia incontrolable. Betabloqueantes: FC no aumenta con el shock — la taquicardia está bloqueada. Antihipertensivos: TAS "normal" puede ser hipotensión relativa.</p></div>
+    <div class="card aa"><div class="card-icon">🦴</div><h3>Fragilidad esquelética</h3><p>Osteoporosis: fractura de costillas con trauma mínimo → mayor riesgo de neumotórax y hemotórax con mecanismos de baja energía. Vértebras frágiles: lesión medular con trauma menor.</p></div>
+    <div class="card aa"><div class="card-icon">🧠</div><h3>GCS basal alterado</h3><p>Demencia, deterioro cognitivo previo. Preguntar siempre a los acompañantes: "¿Está como siempre?" Un GCS de 13 en un anciano con demencia puede ser su basal.</p></div>
+  </div>
+
+  <div class="sub-head">Trauma pediátrico</div>
+  <div class="cards c2">
+    <div class="card ab"><div class="card-icon">👶</div><h3>Diferencias anatómicas y fisiológicas</h3><p>Cabeza proporcionalmente mayor → más frecuencia de TCE. Órganos abdominales menos protegidos. FC y FR basales más elevadas → interpretar siempre por edad. Reserva compensatoria mayor pero deterioro brusco cuando se agota.</p></div>
+    <div class="card ab"><div class="card-icon">📏</div><h3>Cinta de Broselow</h3><p>Estimar el peso por la longitud corporal. Permite calcular dosis de fármacos y seleccionar el material correcto (tubos, mascarillas, palas de desfibrilador) de forma rápida y segura.</p></div>
+    <div class="card ab"><div class="card-icon">🩸</div><h3>Acceso vascular</h3><p>Difícil en el niño en shock. La vía intraósea (tibia proximal, húmero proximal) es la alternativa de primera línea cuando el acceso IV fracasa en menos de 90 segundos.</p></div>
+    <div class="card ab"><div class="card-icon">🌡️</div><h3>Hipotermia</h3><p>El niño pierde calor mucho más rápido que el adulto por su mayor superficie corporal relativa. La prevención de la hipotermia es crítica en trauma pediátrico.</p></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 9 · AUTOEVALUACIÓN -->
+<!-- ══════════════════════════════════ -->
+<div class="section" id="sec-9">
+  <span class="sec-tag">MÓDULO 2 · AUTOEVALUACIÓN</span>
+  <div class="block-title">
+    <div class="block-num">✓</div>
+    <div class="block-title-text">
+      <h2>Autoevaluación</h2>
+      <p>10 preguntas sobre el XABCDE y la evaluación del paciente traumatizado</p>
+    </div>
+  </div>
+  <p class="lead">Responde antes de ver la solución. Esta autoevaluación no cuenta para la nota del curso — es una herramienta de consolidación del aprendizaje.</p>
+  <div id="quiz-container"></div>
+  <div class="quiz-score" id="quiz-score">
+    <div class="sv" id="score-val">0/10</div>
+    <p id="score-msg" style="font-size:13px;color:var(--gray3);margin-top:6px"></p>
+    <button class="btn-quiz sec" onclick="resetQuiz()" style="margin-top:1rem">Reintentar</button>
+  </div>
+</div>
+
+</main>
+
+<div class="doc-footer">
+  <span>RCP302 Formación en Emergencias · EPHTC – Essentials of Prehospital Trauma Care · Módulo 2 · Evaluación XABCDE · Edición mayo–junio 2026</span>
+  <span>IPMI Official Course · Colegio Oficial de Médicos de Las Palmas</span>
+</div>
+
+<script>
+// NAV
+const sections = document.querySelectorAll('.section');
+const navBtns  = document.querySelectorAll('.nb');
+function show(i) {
+  sections.forEach((s,j) => s.classList.toggle('active', j===i));
+  navBtns.forEach((b,j)  => b.classList.toggle('active',  j===i));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// QUIZ
+const QUESTIONS = [
+  { text:"¿Cuál es la razón principal por la que el control de hemorragia exsanguinante (X) precede al manejo de la vía aérea (A) en la secuencia XABCDE?",
+    opts:["Porque es más fácil de realizar","Porque una hemorragia arterial masiva puede matar en 3-5 min, antes de poder manejar la vía aérea","Porque el paso A no es necesario si el paciente habla","Porque en trauma siempre hay hemorragias y hay que priorizarlas todas"],
+    correct:1, feedback:"El torniquete arterial es la única intervención que puede impedir que el paciente muera desangrado antes de completar el ABC. Sin X, no hay tiempo para A."},
+  { text:"Un paciente traumatizado presenta MV abolido en hemitórax derecho, hipertimpanismo a la percusión, taquicardia de 140 lpm e hipotensión. ¿Cuál es el diagnóstico y la actuación inmediata?",
+    opts:["Hemotórax masivo — colocar drenaje torácico","Neumotórax a tensión — descompresión inmediata con aguja (NT) o toracostomía abierta (OT)","Contusión pulmonar — oxígeno de alto flujo","Taponamiento cardíaco — pericardiocentesis"],
+    correct:1, feedback:"MV abolido + hipertimpanismo + shock = neumotórax a tensión. Es la combinación clásica del paso B. La descompresión debe realizarse de inmediato, antes de cualquier otra maniobra."},
+  { text:"En un paciente con trauma de alta energía y TAS de 75 mmHg sin TCE, ¿cuál es el objetivo de TAS en la resucitación hipotensiva prehospitalaria?",
+    opts:["120 mmHg para garantizar perfusión orgánica","80-90 mmHg para evitar la dilución del coágulo","60 mmHg es aceptable si el paciente está consciente","No se administran fluidos hasta llegar al hospital"],
+    correct:1, feedback:"La resucitación hipotensiva (permissive hypotension) busca TAS 80-90 mmHg en trauma sin TCE. La fluidoterapia agresiva diluye los factores de coagulación y desplaza los coágulos formados, aumentando la hemorragia."},
+  { text:"¿En qué situación el objetivo de TAS en un politraumatizado debe ser ≥ 90 mmHg en lugar de 80-90 mmHg?",
+    opts:["En pacientes mayores de 65 años","En trauma penetrante abdominal","Cuando hay TCE grave asociado","En fractura pélvica inestable"],
+    correct:2, feedback:"El TCE grave requiere mantener la presión de perfusión cerebral. La hipotensión agrava el daño cerebral secundario. TAS objetivo ≥ 90 mmHg cuando hay TCE asociado al trauma."},
+  { text:"Un paciente inconsciente con GCS de 7 (O1V2M4) tras un AVP. ¿Qué acción es obligatoria en el paso D?",
+    opts:["Administrar glucosa IV ante la duda de hipoglucemia","Iniciar el manejo avanzado de vía aérea — GCS ≤ 8 indica IOT","Aplicar estimulación dolorosa para mejorar la puntuación","Trasladar sin más intervenciones para no demorar el hospital"],
+    correct:1, feedback:"La regla es: GCS ≤ 8 = intubar. Un GCS de 7 implica incapacidad para proteger la vía aérea. La IOT (u otro dispositivo avanzado) es obligatoria antes o durante el traslado."},
+  { text:"¿Cuál de los siguientes signos en el paso E orienta específicamente a fractura de la base del cráneo?",
+    opts:["Equimosis frontal","Hematoma periorbitario bilateral (ojos de mapache) y/u otorragia","Laceración del cuero cabelludo","Edema en región temporal"],
+    correct:1, feedback:"Los ojos de mapache (hematoma periorbital bilateral tardío) y la otorragia (sangrado por el oído) son signos clásicos de fractura de la base del cráneo. También se puede observar signo de Battle (hematoma retroauricular)."},
+  { text:"Una embarazada de 28 semanas llega en decúbito supino tras un AVP. Presenta hipotensión sin causa aparente. ¿Cuál es la primera maniobra?",
+    opts:["Administrar 1000 ml de cristaloides en bolo rápido","Desplazar el útero manualmente a la izquierda o inclinar la camilla 15-30°","Realizar una cesárea de emergencia en el lugar","Administrar oxitocina para contraer el útero"],
+    correct:1, feedback:"A partir de las 20 semanas, el útero grávido comprime la vena cava inferior en decúbito supino, reduciendo el retorno venoso y causando hipotensión. El desplazamiento uterino izquierdo es la primera maniobra, simple y de efecto inmediato."},
+  { text:"¿Por qué los betabloqueantes representan un riesgo especial en el paciente anciano traumatizado?",
+    opts:["Aumentan el riesgo de hemorragia interna","Bloquean la respuesta taquicárdica al shock, enmascarando el deterioro hemodinámico","Producen sedación que altera la evaluación neurológica","Interfieren con la coagulación"],
+    correct:1, feedback:"Los betabloqueantes impiden que el corazón aumente la FC como respuesta compensatoria al shock. Un anciano betabloqueado puede estar en shock clase III con una FC de 70 lpm. La TAS y el estado de conciencia ganan importancia diagnóstica."},
+  { text:"En trauma pediátrico, ¿cuándo está indicada la vía intraósea (IO) como alternativa al acceso IV periférico?",
+    opts:["Siempre, porque es más segura que el acceso IV en niños","Cuando el acceso IV periférico falla en menos de 90 segundos en un niño en shock","Solo en parada cardiorrespiratoria pediátrica","Cuando el niño tiene menos de 1 año de edad"],
+    correct:1, feedback:"En el niño en shock, el acceso vascular urgente es crítico. Si el IV periférico falla en 90 segundos (2 intentos), la IO es la alternativa de primera línea. La tibia proximal y el húmero proximal son los sitios más utilizados."},
+  { text:"Durante la evaluación secundaria, ¿cuántas veces debe realizarse la compresión pélvica para evaluar la estabilidad en caso de sospecha de fractura pélvica?",
+    opts:["Tantas veces como sea necesario para confirmar la inestabilidad","Dos veces: compresión lateral y anteroposterior en cada evaluación","Una sola vez — la compresión repetida puede desplazar coágulos y aumentar la hemorragia","Solo si el paciente refiere dolor en la pelvis"],
+    correct:2, feedback:"La pelvis solo se comprime UNA VEZ. La compresión repetida puede desplazar los coágulos que están tamponando la hemorragia retroperitoneal de una fractura pélvica inestable, desencadenando una hemorragia masiva incontrolable."},
+];
+
+let answers = new Array(QUESTIONS.length).fill(null);
+let score = 0;
+
+function buildQuiz() {
+  const c = document.getElementById('quiz-container');
+  c.innerHTML = '';
+  QUESTIONS.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.id = 'q-' + qi;
+    card.innerHTML = `
+      <div class="quiz-q">Pregunta ${qi+1} / ${QUESTIONS.length} — ${q.text}</div>
+      <div class="quiz-opts">${q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="answer(${qi},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div>
+      <div class="quiz-fb" id="fb-${qi}"></div>`;
+    c.appendChild(card);
+  });
+}
+
+function answer(qi, oi) {
+  if (answers[qi] !== null) return;
+  answers[qi] = oi;
+  const q = QUESTIONS[qi];
+  const card = document.getElementById('q-' + qi);
+  card.querySelectorAll('.quiz-opt').forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === oi) btn.classList.add('wrong');
+  });
+  const ok = oi === q.correct;
+  if (ok) score++;
+  const fb = document.getElementById('fb-' + qi);
+  fb.innerHTML = `<strong>${ok ? '✓ Correcto' : '✗ Incorrecto'}.</strong> ${q.feedback}`;
+  fb.style.cssText = `background:${ok?'var(--green-lt)':'var(--red-lt)'};color:${ok?'var(--green)':'var(--red)'};padding:.7rem 1rem;border-radius:6px;font-size:12.5px;line-height:1.6`;
+  fb.classList.add('show');
+  if (answers.filter(a => a !== null).length === QUESTIONS.length) {
+    const sc = document.getElementById('quiz-score');
+    sc.style.display = 'block';
+    document.getElementById('score-val').textContent = score + '/10';
+    const pct = score * 10;
+    document.getElementById('score-msg').textContent = pct >= 80
+      ? 'Excelente — Base sólida para la jornada presencial.'
+      : pct >= 60 ? 'Bien — Repasa los apartados de las preguntas incorrectas.'
+      : 'Necesitas refuerzo — Revisa el módulo completo antes de continuar.';
+    setTimeout(() => sc.scrollIntoView({behavior:'smooth'}), 300);
+  }
+}
+
+function resetQuiz() {
+  answers = new Array(QUESTIONS.length).fill(null);
+  score = 0;
+  buildQuiz();
+  document.getElementById('quiz-score').style.display = 'none';
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
